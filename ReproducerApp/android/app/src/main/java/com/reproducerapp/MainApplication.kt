@@ -26,16 +26,14 @@ class MainApplication : Application(), ReactApplication {
   override fun onCreate() {
     super.onCreate()
     loadReactNative(this)
-    // Build with -PcommitBranching=false to see the box as it should be.
-    if (BuildConfig.COMMIT_BRANCHING) {
-      ReactNativeFeatureFlags.dangerouslyForceOverride(
-        object : ReactNativeFeatureFlagsProvider by ReactNativeFeatureFlagsOverrides_RNOSS_Stable_Android() {
-          override fun enableFabricCommitBranching(): Boolean = true
+    ReactNativeFeatureFlags.dangerouslyForceOverride(
+      object : ReactNativeFeatureFlagsProvider by ReactNativeFeatureFlagsOverrides_RNOSS_Stable_Android() {
+        override fun enableFabricCommitBranching(): Boolean = BuildConfig.COMMIT_BRANCHING
 
-          // Build with -PaccumulatedRawProps=true to keep every clone's raw props merged with its source's.
-          override fun enableAccumulatedUpdatesInRawPropsAndroid(): Boolean = BuildConfig.ACCUMULATED_RAW_PROPS
-        }
-      )
-    }
+        override fun enableAccumulatedUpdatesInRawPropsAndroid(): Boolean = BuildConfig.ACCUMULATED_RAW_PROPS
+
+        override fun disableViewPreallocationAndroid(): Boolean = !BuildConfig.VIEW_PREALLOCATION
+      }
+    )
   }
 }

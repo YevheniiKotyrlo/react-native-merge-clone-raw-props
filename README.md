@@ -16,6 +16,7 @@ Gradle properties given to the script reach the build:
 
 - `./reproduce.sh -PcommitBranching=false` turns the flag off: the hook clones the node in React's own commit, there is no merge, and the script exits 2.
 - `./reproduce.sh -PaccumulatedRawProps=true` also turns on `enableAccumulatedUpdatesInRawPropsAndroid`: each clone keeps its source's raw props, and the script exits 0.
+- `./reproduce.sh -PviewPreallocation=false` turns on `disableViewPreallocationAndroid`: no view is created before the revision holding it mounts.
 
 **Expected:** the hook's clone in the merge keeps the raw props React set, as its clone in React's own commit does.
 
@@ -26,8 +27,8 @@ PropsWriter: commit=React tag=10 source rawProps: nativeID=yes testID=yes backgr
 PropsWriter: commit=ReactRevisionMerge tag=10 source rawProps: nativeID=yes testID=yes backgroundColor=yes; written rawProps: nativeID=no testID=no backgroundColor=no
 ```
 
-With the flag on, the box is missing from the screen in some launches, and then no view on screen has the resource id `written-box` its `testID` gives it; in others it shows. On a Galaxy S23 (Android 14), release builds on `0.90.0-nightly-20261204-82ae0577d`:
+With the flag on and `-PviewPreallocation=false`, the box is missing from the screen, and no view on screen has the resource id `written-box` its `testID` gives it. On a Galaxy S23 (Android 14), release builds on `0.90.0-nightly-20261204-82ae0577d`, both with `-PviewPreallocation=false`:
 
-| `-PcommitBranching=false` | flag on, the box missing |
+| `-PcommitBranching=false` | flag on |
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/YevheniiKotyrlo/react-native-evidence/main/images/issue-59676-commit-branching-off.png" width="360"> | <img src="https://raw.githubusercontent.com/YevheniiKotyrlo/react-native-evidence/main/images/issue-59676-commit-branching-on.png" width="360"> |
