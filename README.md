@@ -26,10 +26,8 @@ PropsWriter: commit=React tag=10 source rawProps: nativeID=yes testID=yes backgr
 PropsWriter: commit=ReactRevisionMerge tag=10 source rawProps: nativeID=yes testID=yes backgroundColor=yes; written rawProps: nativeID=no testID=no backgroundColor=no
 ```
 
-Where the merge is the commit that creates the view, the view has none of the props React set. On a RedMagic NX809J (Android 16), release builds on `0.89.0-nightly-20261030-4afc5d5b9`:
+With the flag on, the box is missing from the screen in some launches, and then no view on screen has the resource id `written-box` its `testID` gives it; in others it shows. On a Galaxy S23 (Android 14), release builds on `0.90.0-nightly-20261204-82ae0577d`:
 
-| `-PcommitBranching=false` | flag on |
+| `-PcommitBranching=false` | flag on, the box missing |
 | --- | --- |
-| <img src="screenshots/commit-branching-off.png" width="360"> | <img src="screenshots/commit-branching-on.png" width="360"> |
-
-On a Galaxy S23 (Android 14) the merge's clone loses the same raw props, and the box still shows.
+| <img src="https://raw.githubusercontent.com/YevheniiKotyrlo/react-native-evidence/main/images/issue-59676-commit-branching-off.png" width="360"> | <img src="https://raw.githubusercontent.com/YevheniiKotyrlo/react-native-evidence/main/images/issue-59676-commit-branching-on.png" width="360"> |
