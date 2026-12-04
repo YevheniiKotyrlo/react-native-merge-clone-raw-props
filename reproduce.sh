@@ -22,7 +22,12 @@ if ! device="$(adb shell getprop ro.product.model 2>&1)" || ! android_version="$
     echo "step failed: reading the device: ${device}"
     exit 2
 fi
-echo "${system}, node ${node_version}, ${java_version%%$'\n'*}, device ${device//$'\r'/} on Android ${android_version//$'\r'/}"
+# Windows programs end each line they print with a carriage return, which the line below would carry.
+node_version="${node_version//$'\r'/}"
+java_version="${java_version//$'\r'/}"
+device="${device//$'\r'/}"
+android_version="${android_version//$'\r'/}"
+echo "${system}, node ${node_version}, ${java_version%%$'\n'*}, device ${device} on Android ${android_version}"
 
 if ! install_output="$(cd "${app}" && yarn install --frozen-lockfile --non-interactive 2>&1)"; then
     printf '%s\n' "${install_output}"
@@ -83,11 +88,11 @@ if [[ -z "${merge_clone}" ]]; then
     echo "SUMMARY: the hook logged no clone in a merge of React's revision (is enableFabricCommitBranching on?)"
     exit 2
 fi
-if [[ "${merge_clone}" == *"source rawProps: nativeID=yes backgroundColor=yes; written rawProps: nativeID=no backgroundColor=no"* ]]; then
-    echo "SUMMARY: the commit hook's clone in the merge of React's revision (ReactRevisionMerge) holds neither the nativeID nor the backgroundColor React set"
+if [[ "${merge_clone}" == *"source rawProps: nativeID=yes testID=yes backgroundColor=yes; written rawProps: nativeID=no testID=no backgroundColor=no"* ]]; then
+    echo "SUMMARY: the commit hook's clone in the merge of React's revision (ReactRevisionMerge) holds none of the nativeID, the testID and the backgroundColor React set"
     exit 1
 fi
-if [[ "${merge_clone}" == *"written rawProps: nativeID=yes backgroundColor=yes"* ]]; then
+if [[ "${merge_clone}" == *"written rawProps: nativeID=yes testID=yes backgroundColor=yes"* ]]; then
     echo "SUMMARY: the hook's clone in the merge keeps the raw props React set"
     exit 0
 fi

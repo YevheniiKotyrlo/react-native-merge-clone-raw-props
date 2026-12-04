@@ -82,13 +82,15 @@ std::shared_ptr<ShadowNode> PropsWritingCommitHook::write(
     __android_log_print(
         ANDROID_LOG_INFO,
         "PropsWriter",
-        "commit=%s tag=%d source rawProps: nativeID=%s backgroundColor=%s; written rawProps: nativeID=%s "
-        "backgroundColor=%s",
+        "commit=%s tag=%d source rawProps: nativeID=%s testID=%s backgroundColor=%s; written rawProps: "
+        "nativeID=%s testID=%s backgroundColor=%s",
         sourceName(source),
         node.getTag(),
         holds(*node.getProps(), "nativeID"),
+        holds(*node.getProps(), "testID"),
         holds(*node.getProps(), "backgroundColor"),
         holds(*written->getProps(), "nativeID"),
+        holds(*written->getProps(), "testID"),
         holds(*written->getProps(), "backgroundColor"));
   }
   return written;
